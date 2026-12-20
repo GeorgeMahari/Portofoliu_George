@@ -502,7 +502,7 @@ $('.demo').addEventListener('submit',async e=>{
 });
 
 /* mesajul de contact: pleacă direct din pagină prin Web3Forms (cheia e publică prin design) */
-const CHEIE='';
+const CHEIE='995a7a40-2620-4e59-a3c5-3c7ec8e3a20e';
 const form=$('.form'),st=$('.status'),ct=$('#ct'),send=$('#send');
 const nevoie=()=>new FormData(form).get('n');
 const msg=()=>{const n=$('#nume').value.trim(),m=$('#m').value.trim(),c=ct.value.trim();return `Salut, George!\n\nAm nevoie de ${nevoie()}.${m?`\n\n${m}`:''}${n||c?`\n\n${[n,c].filter(Boolean).join('\n')}`:''}`};
