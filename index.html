@@ -423,8 +423,8 @@ function layout(){
   const fw=m?W*.94:Math.min(W-2*Math.max(272,W*.205),(H-230)*1.7),fh=fw*.6;
   lap.style.width=fw+'px';lap.style.height=fh+'px';lap.style.setProperty('--u',fw/900+'px');
   B={x:(W-fw)/2,y:m?H*.5-fh*.62:(H-fh)*.42,s:1,rx:-5,ry:0};
-  const hw=m?W*.5:Math.min(W*.31,H*.56),s=hw/fw,desk=m?H*.35:H*.11;
-  const cx=m?W*.75:W*.795,bottom=H-desk-(m?H*.055:H*.03);
+  const hw=m?W*.5:Math.min(W*.3,H*.53),s=hw/fw,desk=m?H*.35:H*.11;
+  const cx=m?W*.75:W*.795,bottom=H-desk+(m?H*.055:H*.035);
   A={x:cx-fw/2,y:bottom-fh/2-fh*s/2,s,rx:-9,ry:-23};
   P=fw*2.5;draw();
   /* ecusonul: cureaua se scurtează cât să se vadă cardul întreg; dacă tot nu încape, dispare */
