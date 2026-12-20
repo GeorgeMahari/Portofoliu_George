@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>George Mahari: site-uri, aplicații și automatizări</title>
+<meta name="description" content="Freelancer IT din Chișinău. Fac site-uri, magazine online, aplicații web și mobile, programări automate și orice altă sarcină IT.">
+<meta name="theme-color" content="#0c3523">
+<meta property="og:title" content="George Mahari: site-uri, aplicații și automatizări">
+<meta property="og:description" content="Spune-mi ce te încurcă. Îl construiesc, îl repar sau îl automatizez.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230c3523'/%3E%3Cpath d='M6 25V7h5l5 9 5-9h5v18h-5V15l-5 8-5-8v10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/george.webp">
+<style>
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/anton-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/anton-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat Brush';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/caveatbrush-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Caveat Brush';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/caveatbrush-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/fonts/intertight-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/fonts/intertight-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{
+  --g9:#0b2f20;--g8:#11402c;--g7:#1a5a40;--g5:#2f7d5c;--mint:#cfeee0;--paper:#f3f8f4;--ink:#0d0f0e;--soft:#3f4a44;--red:#8c2230;
+  --dur-fast:160ms;--dur-base:240ms;--dur-slow:400ms;
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.55,0,1,.45);
+  --pad:clamp(18px,3.4vw,56px);
+  --accent:var(--g7);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--g9);-webkit-text-size-adjust:100%}
+body{font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+main section:not(.scena) :focus-visible{outline-color:var(--g7)}
+h1,h2,h3{text-wrap:balance}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,6.4vw,92px);line-height:1.08;letter-spacing:-.005em}
+section[id]{scroll-margin-top:0}
+.skip{position:fixed;left:12px;top:-60px;background:#fff;padding:12px 16px;z-index:99}.skip:focus{top:12px}
+
+/* ---------- meniu: bucăți de hârtie ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;gap:10px;padding:10px clamp(12px,2.2vw,32px);pointer-events:none}
+.tag{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#fff;color:var(--ink);font-weight:650;font-size:16px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;
+  box-shadow:0 3px 0 rgba(0,0,0,.2),0 6px 14px rgba(0,0,0,.16);transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),background var(--dur-fast)}
+.tag.cta{margin-left:auto;background:var(--red);color:#fff}
+.tag:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+@media (hover:hover) and (pointer:fine){
+  .tag:hover{transform:translateY(-2px) rotate(-1.5deg);box-shadow:0 5px 0 rgba(0,0,0,.22),0 10px 18px rgba(0,0,0,.2)}
+}
+
+/* ---------- scena ---------- */
+.scena{position:relative;height:calc(100vh*(2.2 + 5*.8));background:var(--g9)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0c3523 0%,#14503a 48%,#2f7d5c 100%)}
+.dark{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 45%,#1b5540 0%,#0f3a29 55%,#0a2a1d 100%);opacity:0}
+.world{position:absolute;inset:0;transform-origin:72% 70%}
+.wm{position:absolute;left:1.2vw;width:97.6vw;top:64px;height:min(36vh,20vw);overflow:visible}
+.wm text{font-family:"Inter Tight";font-weight:900}
+.me{position:absolute;left:52%;bottom:var(--desk);height:calc(100svh - var(--desk) - 64px - min(12vh,7vw));aspect-ratio:1242/1185;transform:translateX(-50%);width:auto;max-width:none;display:block}
+.script{position:absolute;font-family:"Caveat Brush",cursive;font-size:clamp(70px,9.6vw,150px);line-height:1;left:4vw;top:calc(64px + min(36vh,20vw) - .68em);transform:rotate(-8deg);transform-origin:0 50%;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.stage{--desk:11vh}
+.desk{position:absolute;left:-12%;right:-12%;bottom:0;height:var(--desk);background:linear-gradient(180deg,#e9efe9 0,#cfdcd2 12px,#0d3424 12px,#0a2a1d 100%)}
+.pitch{position:absolute;left:var(--pad);bottom:calc(var(--desk) + 4.5vh);width:min(25vw,370px)}
+.pitch h1{font-size:clamp(25px,2.35vw,36px);line-height:1.12;font-weight:750;letter-spacing:-.025em}
+.pitch p{margin-top:14px;font-size:clamp(15px,1.18vw,18px);line-height:1.45;color:#eaf6f0}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:50px;margin-top:20px;padding:0 22px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform var(--dur-base) var(--ease-out),background var(--dur-fast)}
+.go:hover{background:var(--mint)}.go:active{transform:translateY(2px)}
+.go svg{width:20px}
+
+/* ecuson */
+.badge{position:absolute;right:7.5vw;top:-20px;width:clamp(158px,13vw,200px);transform-origin:50% 0}
+.strap{width:22px;height:calc(min(36vh,20vw) + 60px);margin:0 auto;background:linear-gradient(90deg,#dfe6e2,#fff 30%,#fff 70%,#cfd8d3)}
+.clip{width:34px;height:20px;margin:-2px auto -7px;border-radius:4px;background:linear-gradient(180deg,#eef1f0,#8d9893);position:relative;z-index:2}
+.card{background:#fff;color:#141615;padding:22px 14px 12px;border-radius:8px;box-shadow:0 0 0 6px rgba(255,255,255,.28),0 18px 34px rgba(0,0,0,.32);font-weight:650;font-size:12px;line-height:1.3}
+.card b{display:block;font-size:23px;line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.card div{display:flex;justify-content:space-between;gap:8px;border-top:1.5px dotted #777;padding:6px 0}
+.card span{color:#4c5751}
+.hit{pointer-events:auto;cursor:grab}
+
+/* laptop 3D */
+.lap{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform;z-index:5}
+.lid{position:absolute;inset:0;border-radius:calc(var(--u)*16) calc(var(--u)*16) 4px 4px;background:#0a0c0b;box-shadow:0 0 0 calc(var(--u)*3) #b9c2be;transform-style:preserve-3d}
+.screen{position:absolute;inset:calc(var(--u)*18) calc(var(--u)*18) calc(var(--u)*26);background:#000;overflow:hidden;border-radius:3px}
+.screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity var(--dur-slow) var(--ease-out),transform 700ms var(--ease-out)}
+.screen .on{opacity:1;transform:none}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.1) 0,rgba(255,255,255,0) 34%);pointer-events:none}
+.base{position:absolute;left:0;right:0;top:100%;height:66%;transform-origin:50% 0;transform:rotateX(80deg);background:linear-gradient(180deg,#8f9a95,#c7cfcb 14%,#dde3e0);border-radius:0 0 calc(var(--u)*22) calc(var(--u)*22);border-bottom:3px solid #7d8883}
+.keys{position:absolute;left:8%;right:8%;top:10%;height:48%;border-radius:6px;background:
+  linear-gradient(#c7cfcb 0 0) 0 0/0 0,
+  repeating-linear-gradient(90deg,#1b1f1d 0 6.2%,#aab4af 6.2% 6.9%);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 17.5%,transparent 17.5% 20.4%);mask:repeating-linear-gradient(180deg,#000 0 17.5%,transparent 17.5% 20.4%)}
+.pad{position:absolute;left:34%;right:34%;top:64%;height:29%;border-radius:6px;background:#cfd6d2;box-shadow:inset 0 0 0 1px #9aa59f}
+.shadow{position:absolute;left:-4%;right:-4%;top:100%;height:66%;transform-origin:50% 0;transform:rotateX(80deg) translateZ(-14px);background:rgba(0,0,0,.45);filter:blur(22px)}
+.laphit{position:absolute;inset:0;width:100%;cursor:pointer}
+
+/* interfața proiectelor */
+.cases{position:absolute;inset:0;z-index:8;opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--dur-base) var(--ease-out),visibility 0s var(--dur-base)}
+.in-case .cases{opacity:1;visibility:visible;transition-delay:0s}
+.ticket{position:absolute;right:clamp(16px,2.2vw,32px);top:84px;width:clamp(230px,19vw,320px);background:#fff;color:var(--ink);padding:26px 28px 18px;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.3);transform-origin:50% 0}
+.ticket::before{content:"";position:absolute;inset:9px;pointer-events:none;background:
+ radial-gradient(circle at 7px 7px,#11402c 7px,transparent 7.6px),radial-gradient(circle at calc(100% - 7px) 7px,#11402c 7px,transparent 7.6px),radial-gradient(circle at 7px calc(100% - 7px),#11402c 7px,transparent 7.6px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#11402c 7px,transparent 7.6px)}
+.ticket h3{font-family:Anton;font-weight:400;font-size:clamp(30px,2.6vw,44px);line-height:1.1;white-space:nowrap}
+.ticket li{list-style:none;text-align:right;font-weight:700;font-size:13px;padding:5px 0 4px;border-bottom:1.5px dotted #2a2a2a}
+.ticket ul{padding:0;margin-top:8px}.ticket li:last-child{border:0}
+.desc{position:absolute;left:clamp(16px,2.2vw,32px);top:33vh;width:clamp(190px,16vw,270px)}
+.desc h4{font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:700}
+.desc p{margin-top:12px;font-size:16px;line-height:1.42;color:#eaf6f0}
+.desc .nr{margin-top:18px;font-weight:700;font-size:14px;color:#cfe6db;font-variant-numeric:tabular-nums}
+.arr{pointer-events:auto;position:absolute;bottom:5vh;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;min-height:52px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.arr i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.6px solid #fff;background:rgba(10,42,29,.7);transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast)}
+.arr svg{width:24px}.arr:hover i{transform:scale(1.07)}.arr:active i{transform:scale(.96)}
+.prev{left:clamp(16px,2.2vw,32px)}.next{right:clamp(16px,2.2vw,32px);flex-direction:row-reverse}
+.next i{background:#fff;color:var(--g8)}.next:hover i{background:var(--mint)}
+
+/* ---------- servicii ---------- */
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+.serv{background:var(--paper);padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,130px)}
+.serv .lead{max-width:54ch;margin-top:20px;font-size:clamp(18px,1.5vw,21px);color:var(--soft)}
+.rows{margin-top:clamp(40px,5vw,72px);padding:0;list-style:none;border-top:2px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 48px;align-items:baseline;padding:clamp(20px,2.3vw,32px) 0;border-bottom:2px dotted #8ba397}
+.rows h3{font-size:clamp(25px,2.9vw,42px);line-height:1.12;font-weight:750;letter-spacing:-.03em}
+.rows p{max-width:56ch;color:var(--soft)}
+.rows li:last-child{border-bottom:2px solid var(--ink)}
+.rows li:last-child h3{font-family:"Caveat Brush";font-weight:400;font-size:clamp(36px,4.2vw,62px);letter-spacing:0;color:var(--g7);line-height:1}
+
+/* ---------- automatizări ---------- */
+.auto{background:var(--mint);padding:clamp(80px,10vw,150px) 0}
+.auto .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,5vw,90px);align-items:start}
+.auto h2{font-size:clamp(38px,5vw,74px)}
+.auto p{margin-top:20px;max-width:48ch;color:#24382e}
+.demo{background:#fff;border-radius:4px;box-shadow:0 5px 0 rgba(11,47,32,.22),0 24px 50px rgba(11,47,32,.16);padding:clamp(20px,2.6vw,36px)}
+.demo fieldset{border:0;padding:0;min-width:0}.demo legend{font-weight:700;margin-bottom:10px;padding:0}
+.demo fieldset+fieldset{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chip span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #a9bcb1;border-radius:3px;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;transition:background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast)}
+.chip input:checked+span{background:var(--g8);border-color:var(--g8);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--g7);outline-offset:3px}
+.chip input:disabled+span{color:#66736c;background:#edf1ee;border-color:#d5ddd8;text-decoration:line-through}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--g8);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast)}
+.btn:hover{background:var(--g7)}.btn:active{transform:scale(.97)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.alt:hover{background:var(--mint)}
+.demo .btn{margin-top:24px;width:100%}
+.log{list-style:none;padding:0;margin-top:24px;display:grid;gap:0;min-height:232px;align-content:start}
+.log li{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:13px 0;border-top:1.5px dotted #8ba397;font-size:16px;line-height:1.4}
+.log b{font-weight:700;color:var(--g7)}
+.log li.hint{display:block;color:#4c5751}
+.small{font-size:15px!important}
+
+/* ---------- despre ---------- */
+.about{background:var(--g9);color:#fff;padding:clamp(90px,11vw,170px) 0}
+.about .txt .big{font-size:clamp(27px,3.7vw,54px);line-height:1.18;font-weight:650;letter-spacing:-.03em;max-width:23ch;margin:0;color:#fff}
+.about .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,6vw,110px);align-items:end}
+.about .txt p{margin-top:24px;max-width:58ch;color:#d9ebe2;font-size:18px}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1.5px dotted #6f9a86}
+.facts dt{color:#b9d6c8}.facts dd{font-weight:650;text-align:right;margin:0}
+
+/* ---------- pași ---------- */
+.steps{background:var(--paper);padding:clamp(80px,10vw,150px) 0}
+.steps ol{list-style:none;padding:0;margin-top:clamp(36px,4vw,60px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+.steps li::before{content:counter(s);font-family:Anton;font-size:44px;line-height:1.2;color:var(--g7)}
+.steps h3{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin-top:6px}
+.steps p{margin-top:8px;color:var(--soft)}
+
+/* ---------- contact ---------- */
+.contact{background:linear-gradient(180deg,#0c3523,#1d6146);color:#fff;padding:clamp(90px,11vw,160px) 0 40px;overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,5vw,90px)}
+.contact h2+p{margin-top:20px;max-width:42ch;color:#e0f0e8;font-size:19px}
+.direct{margin-top:34px;display:grid;gap:4px;justify-items:start}
+.direct a{font-size:clamp(19px,1.8vw,25px);font-weight:650;letter-spacing:-.02em;min-height:44px;display:flex;align-items:center;text-decoration-thickness:1.5px;text-underline-offset:5px;overflow-wrap:anywhere}
+.direct a:hover{color:var(--mint)}
+.form{background:#fff;color:var(--ink);padding:clamp(24px,3vw,44px);border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.form legend,.form label.l{display:block;font-weight:700;margin-bottom:10px}
+.form fieldset{border:0;padding:0;min-width:0}
+.form .f{margin-top:22px}
+.form textarea,.form input[type=text]{width:100%;border:1.5px solid #8ba397;border-radius:3px;padding:12px 14px;background:#fff;min-height:48px;font-size:17px}
+.form textarea{min-height:120px;resize:vertical;display:block}
+.form ::placeholder{color:#5d6a63}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.status{min-height:26px;margin-top:12px;font-size:15px;color:var(--soft)}
+.foot{margin-top:clamp(60px,8vw,110px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:#d5e9df;font-size:15px}
+
+@media (max-width:820px){
+  .nav{gap:6px;padding:10px 10px}
+  .tag{padding:0 11px;font-size:14px}
+  .stage{--desk:35svh}
+  .wm{top:66px;height:25vw}
+  .script{font-size:14.5vw;top:calc(66px + 25vw - .5em);left:3vw}
+  .me{left:54%;height:calc(100svh - var(--desk) - 66px - 11vw);max-height:106vw;bottom:var(--desk)}
+  .badge{display:none}
+  .pitch{left:18px;right:18px;width:auto;bottom:max(16px,2.5svh);z-index:6}
+  .pitch h1{font-size:clamp(22px,6.2vw,28px)}
+  .pitch p{margin-top:8px;font-size:15px}
+  .go{margin-top:12px}
+  .ticket{left:50%;right:auto;top:68px;width:min(82vw,330px);margin-left:calc(min(82vw,330px)/-2);padding:18px 30px 10px}
+  .ticket h3{font-size:32px}.ticket li{padding:3px 0 2px}
+  .desc{left:22px;right:22px;width:auto;top:auto;bottom:calc(4svh + 66px);text-align:center}
+  .desc p{font-size:15px;margin-top:6px}.desc .nr{margin-top:6px}
+  .arr{bottom:3svh}
+  .rows li,.auto .wrap,.about .cols,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .steps ol{grid-template-columns:minmax(0,1fr)}
+  .log li{grid-template-columns:96px 1fr}
+}
+@media (min-width:821px) and (max-width:1080px){.steps ol{grid-template-columns:1fr 1fr}}
+@media (max-width:820px) and (max-height:720px){.pitch p{display:none}.desc p{font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#servicii">Sari la servicii</a>
+<nav class="nav" aria-label="Meniu">
+  <a class="tag" href="#servicii">servicii</a>
+  <a class="tag" href="#proiecte" data-case="0">proiecte</a>
+  <a class="tag" href="#despre">despre</a>
+  <a class="tag cta" href="#contact">hai să vorbim</a>
+</nav>
+<main>
+<section class="scena" id="proiecte" aria-label="George Mahari și proiectele lui">
+  <div class="stage">
+    <div class="world">
+      <svg class="wm" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="wg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f1f5f3" stop-opacity=".92"/><stop offset="1" stop-color="#d7e6de" stop-opacity=".34"/></linearGradient></defs>
+        <text x="6" y="252" font-size="344" textLength="1428" lengthAdjust="spacingAndGlyphs" fill="url(#wg)">MAHARI</text>
+      </svg>
+      <img class="me" src="assets/george.webp" width="1242" height="1185" alt="George Mahari, în cămașă albă, privind spre cameră">
+      <div class="script" aria-hidden="true">George</div>
+      <div class="badge" aria-hidden="true"><div class="strap"></div><div class="clip"></div>
+        <div class="card hit"><b>FREELANCER<br>IT</b>
+          <div><span>Nume</span>George Mahari</div><div><span>Oraș</span>Chișinău</div><div><span>Face</span>aproape orice</div></div></div>
+      <div class="desk"></div>
+    </div>
+    <div class="dark"></div>
+    <div class="lap">
+      <div class="shadow"></div>
+      <div class="base"><div class="keys"></div><div class="pad"></div></div>
+      <div class="lid"><div class="screen"></div><button class="laphit" type="button" aria-label="Vezi proiectele"></button></div>
+    </div>
+    <div class="pitch">
+      <h1>Îți fac site-ul, aplicația sau automatizarea.</h1>
+      <p>Și orice altă sarcină IT pe care vrei s-o dai pe mâini bune.</p>
+      <a class="go" href="#proiecte" data-case="0">Intră în laptop
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <div class="cases">
+      <div class="ticket"><h3></h3><ul></ul></div>
+      <div class="desc" aria-live="polite"><h4></h4><p></p><div class="nr"></div></div>
+      <button class="arr prev" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i><span>înapoi</span></button>
+      <button class="arr next" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>următorul</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="serv" id="servicii"><div class="wrap">
+  <h2>Ce pot lua de pe capul tău</h2>
+  <p class="lead">Tu știi ce vrei să iasă. Eu mă ocup de partea tehnică, de la primul ecran până la ziua în care îl folosesc clienții tăi.</p>
+  <ul class="rows">
+    <li><h3>Site-uri de prezentare</h3><p>Pentru frizerii, clinici, saloane și firme care vor să fie ținute minte. Arată bine pe telefon și duc vizitatorul spre programare sau apel.</p></li>
+    <li><h3>Magazine online</h3><p>Vitrină, căutare, filtre, fișă de produs și coș, cu numele, produsele și culorile tale.</p></li>
+    <li><h3>Aplicații web și mobile</h3><p>De la idee la ceva ce deschizi pe telefon: conturi, baze de date, grafice, mai multe limbi. Kinetra și HealthRater au pornit exact așa.</p></li>
+    <li><h3>Automatizări și programări</h3><p>Clientul își alege ora singur, calendarul se blochează, reamintirea pleacă la timp. Și orice altceva repeți zilnic cu mâna.</p></li>
+    <li><h3>și orice altă sarcină IT</h3><p>Un tabel Excel scăpat de sub control, o bază de date, un script, un site care nu mai pornește. Dacă are un buton sau un cablu, întreabă-mă.</p></li>
+  </ul>
+</div></section>
+
+<section class="auto" id="automatizari"><div class="wrap">
+  <div><h2>Programări care se fac singure</h2>
+    <p>Joacă-te cu demonstrația: ești clientul unei frizerii și vrei o oră pentru mâine. Vezi ce se întâmplă fără ca patronul să atingă telefonul.</p>
+    <p>Pentru mine am construit deja un flux în n8n care caută subiecte, scrie scenarii, verifică informațiile și montează clipuri video. Nu publică nimic până nu aprob eu.</p></div>
+  <form class="demo">
+    <fieldset><legend>Serviciul</legend><div class="chips">
+      <label class="chip"><input type="radio" name="s" value="Tuns clasic" checked><span>Tuns clasic</span></label>
+      <label class="chip"><input type="radio" name="s" value="Fade"><span>Fade</span></label>
+      <label class="chip"><input type="radio" name="s" value="Barbă și contur"><span>Barbă și contur</span></label></div></fieldset>
+    <fieldset><legend>Ora, mâine</legend><div class="chips" id="ore"></div></fieldset>
+    <button class="btn" type="submit">Programează-mă</button>
+    <ol class="log" aria-live="polite"><li class="hint">Aici apare, pas cu pas, ce face sistemul în locul tău.</li></ol>
+  </form>
+</div></section>
+
+<section class="about" id="despre"><div class="wrap cols">
+  <div class="txt">
+    <p class="big">Sunt George. Îmi plac problemele la care alții spun „vedem noi”.</p>
+    <p>De jumătate de an lucrez la S.R.L. Sustenabil, unde am construit HealthRater, o aplicație web care adună 41 de parametri de sănătate într-un singur scor, și Kinetra, o aplicație mobilă care îți măsoară forma fizică acasă.</p>
+    <p>În paralel studiez Tehnologii Informaționale la UTM și lucrez ca freelancer. Vorbești direct cu cel care scrie codul, fără intermediari, și îți explic totul pe înțelesul tău.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Lucrez la</dt><dd>S.R.L. Sustenabil</dd></div>
+    <div><dt>Studii</dt><dd>UTM, FCIM, anul III</dd></div>
+    <div><dt>Limbi</dt><dd>română, engleză, rusă</dd></div>
+    <div><dt>Construiesc cu</dt><dd>React, TypeScript, C# și .NET, Python, SQL, n8n</dd></div>
+    <div><dt>Unde</dt><dd>Chișinău și online</dd></div>
+  </dl>
+</div></section>
+
+<section class="steps"><div class="wrap">
+  <h2>Cum lucrăm</h2>
+  <ol>
+    <li><h3>Îmi spui ce te încurcă</h3><p>În cuvintele tale. Nu ai nevoie de termeni tehnici.</p></li>
+    <li><h3>Primești un plan</h3><p>Ce fac, cât costă și când e gata, înainte să începem.</p></li>
+    <li><h3>Vezi cum crește</h3><p>Îți arăt lucrarea pe parcurs și schimbăm ce nu-ți place.</p></li>
+    <li><h3>O folosești</h3><p>O punem online și îți arăt cum o administrezi.</p></li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="contact" id="contact"><div class="wrap">
+  <div><h2>Ce construim?</h2>
+    <p>Scrie-mi două rânduri. E destul ca să începem.</p>
+    <div class="direct">
+      <a href="mailto:maharigeorge2005@gmail.com">maharigeorge2005@gmail.com</a>
+      <a href="tel:+37367769266">+373 67 769 266</a>
+      <a href="https://github.com/GeorgeMahari" rel="noopener" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/george-mahari-712323309/" rel="noopener" target="_blank">LinkedIn</a>
+    </div></div>
+  <form class="form">
+    <fieldset><legend>Am nevoie de</legend><div class="chips">
+      <label class="chip"><input type="radio" name="n" value="un site" checked><span>un site</span></label>
+      <label class="chip"><input type="radio" name="n" value="un magazin online"><span>un magazin</span></label>
+      <label class="chip"><input type="radio" name="n" value="o aplicație"><span>o aplicație</span></label>
+      <label class="chip"><input type="radio" name="n" value="o automatizare"><span>o automatizare</span></label>
+      <label class="chip"><input type="radio" name="n" value="altceva"><span>altceva</span></label></div></fieldset>
+    <div class="f"><label class="l" for="m">Pe scurt, despre ce e vorba</label><textarea id="m" placeholder="Am o clinică mică și vreau ca pacienții să se programeze singuri."></textarea></div>
+    <div class="f"><label class="l" for="nume">Numele tău</label><input type="text" id="nume" autocomplete="name"></div>
+    <div class="acts"><button class="btn" type="submit">Pregătește emailul</button><button class="btn alt" type="button" id="copy">Copiază mesajul</button></div>
+    <p class="status" role="status"></p>
+  </form>
+</div><div class="wrap foot" style="display:flex"><span>© 2026 George Mahari</span><span>Chișinău, Republica Moldova</span></div></footer>
+
+<script>
+(() => {
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CASES=[
+ {id:'katana',t:'KATANA',r:['Frizerie','Site șablon','2026'],k:'Un samurai care te tunde',d:'Derulezi, iar el se înarmează, scoate sabia și trece la treabă. Trei limbi, iar textele și prețurile se schimbă dintr-un singur fișier.'},
+ {id:'dental',t:'LUMINIS',r:['Clinică dentară','Site șablon','2026'],k:'Muncitori mici, dinte mare',d:'O clinică pe care o ții minte din prima secundă, cu servicii, prețuri și formular de programare.'},
+ {id:'aroma',t:'AROMA HAVEN',r:['Cafea și ceai','Concept de magazin','2026'],k:'Magazinul tău, deschis non‑stop',d:'Vitrină, căutare, detalii și coș. Plata și comenzile se leagă apoi la firma ta.'},
+ {id:'kinetra',t:'KINETRA',r:['S.R.L. Sustenabil','Aplicație mobilă','2026'],k:'Forma ta fizică, într-un scor',d:'Câteva teste simple acasă, un scor din 100 și un plan pe 8 săptămâni. În engleză, română și rusă.'},
+ {id:'health',t:'HEALTHRATER',r:['S.R.L. Sustenabil','Aplicație web','2026'],k:'41 de răspunsuri, un singur număr',d:'De la somn la tensiune: completezi pas cu pas și primești un raport clar, cu scor din 410.'}];
+const DIVE=1.2, STEP=.8;
+const scena=$('.scena'),stage=$('.stage'),lap=$('.lap'),screen=$('.screen'),world=$('.world'),dark=$('.dark'),pitch=$('.pitch');
+
+/* ecranul: un poster și un video per proiect; videoul se încarcă doar când îi vine rândul */
+const media=CASES.map(c=>{
+  const img=new Image();img.alt='';img.src=`assets/cases/${c.id}.webp`;
+  const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.dataset.src=`assets/cases/${c.id}.mp4`;
+  v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>{if(+screen.dataset.i===CASES.indexOf(c))v.classList.add('on')});
+  screen.append(img,v);return{img,v}});
+let visible=true;
+function play(i){
+  media.forEach((m,k)=>{m.img.classList.toggle('on',k===i);if(k!==i){m.v.classList.remove('on');m.v.pause()}});
+  screen.dataset.i=i;const v=media[i].v;
+  if(RM||!visible)return;
+  if(!v.src)v.src=v.dataset.src;
+  v.play().then(()=>v.classList.add('on')).catch(()=>{});
+}
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;visible?play(cur):media.forEach(m=>m.v.pause())}).observe(scena);
+
+/* biletul și descrierea */
+const ticket=$('.ticket'),desc=$('.desc');let cur=0;
+function fill(i,anim){
+  const c=CASES[i];$('h3',ticket).textContent=c.t;$('ul',ticket).replaceChildren(...c.r.map(x=>Object.assign(document.createElement('li'),{textContent:x})));
+  $('h4',desc).textContent=c.k;$('p',desc).textContent=c.d;$('.nr',desc).textContent=`${i+1} din ${CASES.length}`;
+  $('.next span').textContent=i===CASES.length-1?'ce pot face':'următorul';
+  if(anim&&!RM){
+    ticket.getAnimations().forEach(a=>a.cancel());
+    ticket.animate([{opacity:0,transform:'translateY(-60px) rotate(-6deg)'},{opacity:1,transform:'translateY(6px) rotate(1.2deg)',offset:.7},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});
+    [...desc.children].forEach((el,k)=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:k*60,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'}));
+  }
+}
+
+/* geometria laptopului: aceeași piesă, două poziții, derularea o duce dintr-una în alta */
+let A,B,VH,P=2000;
+function layout(){
+  const W=stage.clientWidth,H=stage.clientHeight,m=W<=820;VH=innerHeight;
+  const fw=m?W*.94:Math.min(W-2*Math.max(272,W*.205),(H-230)*1.7),fh=fw*.6;
+  lap.style.width=fw+'px';lap.style.height=fh+'px';lap.style.setProperty('--u',fw/900+'px');
+  B={x:(W-fw)/2,y:m?H*.5-fh*.62:(H-fh)*.42,s:1,rx:-5,ry:0};
+  const hw=m?W*.5:Math.min(W*.31,H*.56),s=hw/fw,desk=m?H*.35:H*.11;
+  const cx=m?W*.75:W*.795,bottom=H-desk-(m?H*.055:H*.03);
+  A={x:cx-fw/2,y:bottom-fh/2-fh*s/2,s,rx:-9,ry:-23};
+  P=fw*2.5;draw();
+  /* ecusonul: cureaua se scurtează cât să se vadă cardul întreg; dacă tot nu încape, dispare */
+  const lidTop=bottom-fh*s-14,wmB=$('.wm').getBoundingClientRect().height/(1+ease(p)*.9)+64,strap=$('.strap'),badge=$('.badge');
+  const want=Math.min(wmB+6,lidTop-$('.card').offsetHeight-13);strap.style.height=want+20+'px';
+  badge.style.visibility=want<wmB*.7?'hidden':'visible';
+}
+let p=0,target=0,raf=0;
+const mix=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function draw(){
+  const e=ease(p),q=Math.pow(B.s/A.s,e)*A.s;                        /* zoom geometric: viteză constantă pentru ochi */
+  const g=A.s===1?e:(q-A.s)/(1-A.s);                               /* poziția urmează zoomul, ca la o cameră */
+  lap.style.transform=`translate(${mix(A.x,B.x,g)}px,${mix(A.y,B.y,g)}px) scale(${q}) perspective(${P}px) rotateX(${mix(A.rx,B.rx,e)}deg) rotateY(${mix(A.ry,B.ry,e)}deg)`;
+  world.style.transform=`scale(${1+e*.9})`;world.style.opacity=1-Math.max(0,(e-.25)/.6);
+  dark.style.opacity=Math.min(1,e*1.25);
+  const o=Math.max(0,1-p*4);pitch.style.opacity=o;pitch.style.transform=`translateY(${-p*90}px)`;pitch.style.visibility=o?'visible':'hidden';
+}
+function read(){
+  const s=-scena.getBoundingClientRect().top/VH;
+  target=Math.max(0,Math.min(1,s/DIVE));if(RM)target=target>.35?1:0;
+  const i=Math.max(0,Math.min(CASES.length-1,Math.floor((s-DIVE)/STEP)));
+  const on=target>.9;if(on!==stage.classList.contains('in-case')){stage.classList.toggle('in-case',on);if(on)fill(i,true)}
+  if(i!==cur){cur=i;fill(i,true);play(i)}
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  const d=target-p;p=RM||Math.abs(d)<.0005?target:p+d*.16;draw();
+  raf=p===target?0:requestAnimationFrame(tick);
+}
+addEventListener('scroll',read,{passive:true});addEventListener('resize',()=>{layout();read()});
+
+const toCase=i=>scrollTo({top:scena.offsetTop+(DIVE+STEP*(i+.4))*VH,behavior:RM?'auto':'smooth'});
+$$('[data-case]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toCase(0)}));
+$('.laphit').addEventListener('click',()=>p<.5?toCase(0):next());
+const next=()=>cur<CASES.length-1?toCase(cur+1):$('#servicii').scrollIntoView();
+$('.next').addEventListener('click',next);
+$('.prev').addEventListener('click',()=>cur?toCase(cur-1):scrollTo({top:0}));
+
+fill(0);layout();read();p=target;draw();play(cur);
+
+/* intrarea în scenă */
+if(!RM&&scrollY<10){
+  const o={fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'},go=(s,k,d,delay,x={})=>$$(s).forEach((el,i)=>el.animate(k,{...o,duration:d,delay:delay+i*60,...x}));
+  go('.tag',[{opacity:0,transform:'translateY(-40px) rotate(-4deg)'},{opacity:1,transform:'none'}],600,80,{easing:'cubic-bezier(.3,1.5,.5,1)'});
+  go('.wm',[{clipPath:'inset(100% 0 0 0)',transform:'translateY(60px)'},{clipPath:'inset(0)',transform:'none'}],900,120);
+  go('.script',[{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% -10% -20% 0)'}],800,700,{easing:'cubic-bezier(.5,0,.3,1)'});
+  const b=$('.badge');
+  b.animate([{transform:'translateY(-120%) rotate(8deg)'},{transform:'rotate(-3deg)',offset:.6},{transform:'rotate(1.6deg)',offset:.8},{transform:'none'}],{...o,duration:1400,delay:450}).finished
+   .then(()=>b.animate([{transform:'rotate(-1.1deg)'},{transform:'rotate(1.1deg)'}],{duration:3200,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})).catch(()=>{});
+  $('.hit').addEventListener('pointerenter',()=>b.animate([{transform:'rotate(0)'},{transform:'rotate(-6deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'rotate(0)'}],{duration:1400,easing:'ease-out',composite:'add'}));
+}
+
+/* demonstrația de programare */
+const ore=['10:00','11:30','13:00','15:30','17:00'],busy=new Set(['11:30']);let run=0;
+const drawOre=()=>{const f=ore.find(o=>!busy.has(o));$('#ore').innerHTML=ore.map(o=>`<label class="chip"><input type="radio" name="o" value="${o}" ${busy.has(o)?'disabled':o===f?'checked':''}><span>${o}</span></label>`).join('');
+  $('.demo .btn').textContent=f?'Programează-mă':'Ia-o de la capăt'};
+drawOre();
+$('.demo').addEventListener('submit',async e=>{
+  e.preventDefault();const f=new FormData(e.target),o=f.get('o'),s=f.get('s'),me=++run,log=$('.log');log.replaceChildren();
+  if(!o){busy.clear();busy.add('11:30');drawOre();log.innerHTML='<li class="hint">Ziua e din nou liberă. Alege o oră.</li>';return}
+  const L=[['Clientul',`primește confirmarea: ${s}, mâine la ${o}.`],['Calendarul',`blochează ora ${o}. Nimeni nu o mai poate alege.`],['Patronul','vede programarea nouă pe telefon.'],['Reamintirea','e pusă să plece singură cu două ore înainte.']];
+  for(const [a,b] of L){
+    if(me!==run)return;const li=document.createElement('li');li.innerHTML=`<b>${a}</b><span>${b}</span>`;log.append(li);
+    if(!RM)li.animate([{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'});
+    if(a==='Calendarul'){busy.add(o);drawOre()}
+    await new Promise(r=>setTimeout(r,RM?0:520));
+  }
+});
+
+/* mesajul de contact */
+const form=$('.form'),st=$('.status');
+const msg=()=>{const n=$('#nume').value.trim(),m=$('#m').value.trim();return `Salut, George!\n\nAm nevoie de ${new FormData(form).get('n')}.${m?`\n\n${m}`:''}${n?`\n\n${n}`:''}`};
+form.addEventListener('submit',e=>{e.preventDefault();
+  location.href=`mailto:maharigeorge2005@gmail.com?subject=${encodeURIComponent('Proiect nou: '+new FormData(form).get('n'))}&body=${encodeURIComponent(msg())}`;
+  st.textContent='Dacă nu s-a deschis aplicația de email, copiază mesajul și trimite-l cum îți e comod.'});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());st.textContent='Mesajul e copiat.'}catch{st.textContent='Nu am putut copia. Selectează textul și copiază-l manual.'}});
+})();
+</script>
+</body>
+</html>
