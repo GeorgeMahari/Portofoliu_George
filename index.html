@@ -75,7 +75,7 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-main section:not(.scena) :focus-visible{outline-color:var(--g7)}
+.form :focus-visible,main section:not(.scena) :focus-visible{outline-color:var(--g7)}
 h1,h2,h3{text-wrap:balance}
 h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,6.4vw,92px);line-height:1.08;letter-spacing:-.005em}
 section[id]{scroll-margin-top:0}
@@ -222,6 +222,11 @@ section[id]{scroll-margin-top:0}
 .form textarea{min-height:120px;resize:vertical;display:block}
 .form ::placeholder{color:#5d6a63}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hp{display:none}
+.err{color:var(--red);font-weight:600;font-size:15px;margin-top:6px}.err:empty{display:none}
+.form [aria-invalid=true]{border-color:var(--red)}
+.btn:disabled{opacity:.7;cursor:progress}
+.status.ok{color:var(--g7);font-weight:700;font-size:17px}.status.bad{color:var(--red);font-weight:600}
 .status{min-height:26px;margin-top:12px;font-size:15px;color:var(--soft)}
 .foot{margin-top:clamp(60px,8vw,110px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:#d5e9df;font-size:15px}
 
@@ -360,7 +365,7 @@ section[id]{scroll-margin-top:0}
       <a href="https://github.com/GeorgeMahari" rel="noopener" target="_blank">GitHub</a>
       <a href="https://www.linkedin.com/in/george-mahari-712323309/" rel="noopener" target="_blank">LinkedIn</a>
     </div></div>
-  <form class="form">
+  <form class="form" novalidate>
     <fieldset><legend>Am nevoie de</legend><div class="chips">
       <label class="chip"><input type="radio" name="n" value="un site" checked><span>un site</span></label>
       <label class="chip"><input type="radio" name="n" value="un magazin online"><span>un magazin</span></label>
@@ -368,8 +373,10 @@ section[id]{scroll-margin-top:0}
       <label class="chip"><input type="radio" name="n" value="o automatizare"><span>o automatizare</span></label>
       <label class="chip"><input type="radio" name="n" value="altceva"><span>altceva</span></label></div></fieldset>
     <div class="f"><label class="l" for="m">Pe scurt, despre ce e vorba</label><textarea id="m" placeholder="Am o clinică mică și vreau ca pacienții să se programeze singuri."></textarea></div>
-    <div class="f"><label class="l" for="nume">Numele tău</label><input type="text" id="nume" autocomplete="name"></div>
-    <div class="acts"><button class="btn" type="submit">Pregătește emailul</button><button class="btn alt" type="button" id="copy">Copiază mesajul</button></div>
+    <div class="f"><label class="l" for="nume">Numele tău (opțional)</label><input type="text" id="nume" autocomplete="name"></div>
+    <div class="f"><label class="l" for="ct">Emailul sau telefonul tău</label><input type="text" id="ct" autocomplete="email" required aria-describedby="cte"><p class="err" id="cte"></p></div>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="acts"><button class="btn" type="submit" id="send">Trimite mesajul</button><button class="btn alt" type="button" id="copy">Copiază mesajul</button></div>
     <p class="status" role="status"></p>
   </form>
 </div><div class="wrap foot" style="display:flex"><span>© 2026 George Mahari</span><span>Chișinău, Republica Moldova</span></div></footer>
@@ -494,13 +501,31 @@ $('.demo').addEventListener('submit',async e=>{
   }
 });
 
-/* mesajul de contact */
-const form=$('.form'),st=$('.status');
-const msg=()=>{const n=$('#nume').value.trim(),m=$('#m').value.trim();return `Salut, George!\n\nAm nevoie de ${new FormData(form).get('n')}.${m?`\n\n${m}`:''}${n?`\n\n${n}`:''}`};
-form.addEventListener('submit',e=>{e.preventDefault();
-  location.href=`mailto:maharigeorge2005@gmail.com?subject=${encodeURIComponent('Proiect nou: '+new FormData(form).get('n'))}&body=${encodeURIComponent(msg())}`;
-  st.textContent='Dacă nu s-a deschis aplicația de email, copiază mesajul și trimite-l cum îți e comod.'});
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());st.textContent='Mesajul e copiat.'}catch{st.textContent='Nu am putut copia. Selectează textul și copiază-l manual.'}});
+/* mesajul de contact: pleacă direct din pagină prin Web3Forms (cheia e publică prin design) */
+const CHEIE='';
+const form=$('.form'),st=$('.status'),ct=$('#ct'),send=$('#send');
+const nevoie=()=>new FormData(form).get('n');
+const msg=()=>{const n=$('#nume').value.trim(),m=$('#m').value.trim(),c=ct.value.trim();return `Salut, George!\n\nAm nevoie de ${nevoie()}.${m?`\n\n${m}`:''}${n||c?`\n\n${[n,c].filter(Boolean).join('\n')}`:''}`};
+const say=(x,c='')=>{st.className='status '+c;st.textContent=x};
+const isMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), isTel=v=>/^[+\d\s().-]+$/.test(v)&&v.replace(/\D/g,'').length>=8;
+const check=()=>{const v=ct.value.trim(),ok=isMail(v)||isTel(v);ct.setAttribute('aria-invalid',!ok);
+  $('#cte').textContent=ok?'':v?'Verifică adresa sau numărul, pare incomplet.':'Lasă-mi un email sau un telefon, ca să-ți pot răspunde.';return ok};
+ct.addEventListener('input',()=>{if(ct.getAttribute('aria-invalid')==='true')check()});
+form.addEventListener('submit',async e=>{e.preventDefault();
+  if(send.disabled)return;
+  if(!check()){ct.focus();return}
+  const v=ct.value.trim(),nume=$('#nume').value.trim();
+  send.disabled=true;send.textContent='Se trimite…';say('');
+  try{
+    if(!CHEIE)throw 0;
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:CHEIE,subject:`Proiect nou: ${nevoie()}`,from_name:'Portofoliu George',name:nume||'Fără nume',...(isMail(v)?{email:v}:{telefon:v}),nevoie:nevoie(),message:$('#m').value.trim()||'(fără detalii)',botcheck:form.botcheck.checked})});
+    const j=await r.json();if(!r.ok||!j.success)throw 0;
+    form.reset();say('Mesajul a fost trimis. Îți răspund cât pot de repede.','ok');
+  }catch{say('Mesajul nu a plecat. Textul e încă aici: încearcă din nou sau copiază-l și scrie-mi la maharigeorge2005@gmail.com.','bad')}
+  send.disabled=false;send.textContent='Trimite mesajul';
+});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());say('Mesajul e copiat.')}catch{say('Nu am putut copia. Selectează textul și copiază-l manual.')}});
 })();
 </script>
 </body>
